@@ -1,0 +1,45 @@
+==========================================
+             STUDENT REPORT CARD
+==========================================
+
+Student: Rahul
+Maths: 85/100
+Science: 90/100
+English: 78/100
+Total Marks: 253/300
+Percentage: 84.33%
+Grade: A
+------------------------------------------
+
+Student: Priya
+Maths: 92/100
+Science: 88/100
+English: 95/100
+Computer: 96/100
+Total Marks: 371/400
+Percentage: 92.75%
+Grade: A+
+------------------------------------------
+
+Student: Amit
+Maths: 65/100
+Science: 70/100
+English: 72/100
+Total Marks: 207/300
+Percentage: 69.00%
+Grade: C
+------------------------------------------
+
+Student: Neha
+Maths: 35/100
+Science: 40/100
+English: 38/100
+Total Marks: 113/300
+Percentage: 37.67%
+Grade: F
+------------------------------------------
+
+==========================================
+Total valid students: 4
+Invalid records skipped: 0
+==========================================
