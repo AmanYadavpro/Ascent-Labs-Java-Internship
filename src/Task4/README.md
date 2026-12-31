@@ -1,31 +1,28 @@
-# Mess Bill Splitter
+# Task 4 – Mess Bill Splitter
 
-## About the Project
-Mess Bill Splitter is a Java console-based program that helps a group of members split their shared expenses equally and calculate how much each person owes or should receive.
+## Description
+A Java program that records shared expenses among group members and calculates how much each member should pay or receive.
 
 ## Features
-- Takes member names as input.
-- Allows users to enter expenses, payer, amount and description.
-- Calculates the total expenses and equal share per member.
-- Displays each member's balance.
-- Calculates how members can settle their pending amounts.
-- Uses paise for accurate money calculations.
+- Adds members to a group.
+- Records the payer, expense description and amount.
+- Stores expenses using an ArrayList.
+- Maintains balances using a HashMap.
+- Calculates equal expense shares.
+- Displays settlement details showing who pays whom.
 
 ## Concepts Used
-- Classes and objects
+- Classes and Objects
 - ArrayList
 - HashMap
-- Loops and conditional statements
-- Methods
-- Scanner for user input
+- Loops and Conditional Statements
+- Scanner for User Input
 
 ## How to Run
-1. Open the project in IntelliJ IDEA.
-2. Open the `Task4` package.
-3. Run the Java file containing the `main()` method.
-4. Enter member details and their expenses.
-5. View the calculated balances and settlements.
+1. Open `MessBillSplitter.java` in IntelliJ IDEA.
+2. Run the main method.
+3. Enter member details and shared expenses.
+4. View the expense summary and settlement details.
 
-## Language and Tool
-- Java
-- IntelliJ IDEA
+## Reflection
+I learned how to use ArrayList and HashMap to manage expense records and member balances. I also practised calculating equal shares and using the balances to determine settlements. This task improved my understanding of Java collections and problem-solving.

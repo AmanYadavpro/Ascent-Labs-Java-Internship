@@ -1,147 +1,91 @@
+
 package Task5;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
-import java.util.ArrayList;
 import java.util.Scanner;
+
 public class ReportCardGenerator {
-    public static String calculateGrade(double percentage)
-    {
-        if (percentage >= 90)
-        {
-            return "A+";
-        }
-        else if (percentage >= 80)
-        {
-            return "A";
-        }
-        else if (percentage >= 70)
-        {
-            return "B";
-        }
-        else if (percentage >= 60)
-        {
-            return "C";
-        }
-        else if (percentage >= 40)
-        {
-            return "D";
-        } else
-        {
-            return "F";
-        }
-    }
-    public static void main(String[] args)
-    {
-        File inputFile = new File("students.txt");
-        if (!inputFile.exists())
-        {
-            System.out.println("Error: students.txt file not found!");
-            System.out.println("Please create students.txt in the project root folder.");
-            return;
-        }
-        int validStudents = 0;
-        int invalidRecords = 0;
-        try (Scanner fileScanner = new Scanner(inputFile);
-             PrintWriter writer = new PrintWriter("report.txt"))
-        {
-            writer.println("==========================================");
-            writer.println("             STUDENT REPORT CARD");
-            writer.println("==========================================");
-            System.out.println("Reading student records...\n");
-            while (fileScanner.hasNextLine())
-            {
-                String line = fileScanner.nextLine().trim();
-                if (line.isEmpty())
-                {
+
+    public static void main(String[] args) {
+
+        try {
+            File file = new File("students.txt");
+
+            Scanner sc = new Scanner(file);
+            PrintWriter writer = new PrintWriter("report.txt");
+
+            while (sc.hasNextLine()) {
+
+                String line = sc.nextLine();
+
+                if (line.trim().isEmpty()) {
                     continue;
                 }
 
-                String[] data = line.split(",", -1);
-                if (data.length < 3 || (data.length - 1) % 2 != 0)
-                {
-                    System.out.println("Invalid record skipped: " + line);
-                    invalidRecords++;
+                String[] data = line.split(",");
+
+                if (data.length < 2 || data[0].trim().isEmpty()) {
+                    System.out.println("Invalid student record skipped.");
                     continue;
                 }
-                String studentName = data[0].trim();
-                if (studentName.isEmpty())
-                {
-                    System.out.println("Invalid record: Student name is missing.");
-                    invalidRecords++;
-                    continue;
-                }
-                ArrayList<String> subjects = new ArrayList<>();
-                ArrayList<Integer> marks = new ArrayList<>();
-                int totalMarks = 0;
-                boolean validRecord = true;
-                for (int i = 1; i < data.length; i += 2)
-                {
-                    String subject = data[i].trim();
-                    String markText = data[i + 1].trim();
-                    if (subject.isEmpty())
-                    {
-                        validRecord = false;
-                        break;
-                    }
-                    try
-                    {
-                        int mark = Integer.parseInt(markText);
-                        if (mark < 0 || mark > 100)
-                        {
-                            validRecord = false;
-                            break;
+
+                try {
+                    String name = data[0].trim();
+
+                    int total = 0;
+                    int subjects = 0;
+
+                    for (int i = 1; i < data.length; i++) {
+
+                        int marks = Integer.parseInt(data[i].trim());
+
+                        if (marks < 0 || marks > 100) {
+                            throw new NumberFormatException();
                         }
-                        subjects.add(subject);
-                        marks.add(mark);
-                        totalMarks += mark;
+
+                        total += marks;
+                        subjects++;
                     }
-                    catch (NumberFormatException e)
-                    {
-                        validRecord = false;
-                        break;
+
+                    double percentage = (double) total / subjects;
+
+                    String grade;
+
+                    if (percentage >= 90) {
+                        grade = "A";
+                    } else if (percentage >= 75) {
+                        grade = "B";
+                    } else if (percentage >= 60) {
+                        grade = "C";
+                    } else if (percentage >= 40) {
+                        grade = "D";
+                    } else {
+                        grade = "F";
                     }
+
+                    String result = "Student: " + name
+                            + "\nTotal Marks: " + total
+                            + "\nPercentage: " + percentage + "%"
+                            + "\nGrade: " + grade
+                            + "\n----------------------";
+
+                    System.out.println(result);
+                    writer.println(result);
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid marks for a student. Record skipped.");
                 }
-                if (!validRecord || subjects.isEmpty())
-                {
-                    System.out.println("Invalid marks or subject in record: " + line);
-                    invalidRecords++;
-                    continue;
-                }
-                double percentage = (double) totalMarks / marks.size();
-                String grade = calculateGrade(percentage);
-                System.out.println("Student: " + studentName);
-                writer.println("\nStudent: " + studentName);
-                for (int i = 0; i < subjects.size(); i++)
-                {
-                    System.out.println(
-                            subjects.get(i) + ": " + marks.get(i) + "/100"
-                    );
-                    writer.println(
-                            subjects.get(i) + ": " + marks.get(i) + "/100"
-                    );
-                }
-                System.out.printf("Total Marks: %d/%d%n",
-                        totalMarks, marks.size() * 100);
-                System.out.printf("Percentage: %.2f%%%n", percentage);
-                System.out.println("Grade: " + grade);
-                System.out.println("------------------------------------------");
-                writer.println("Total Marks: " + totalMarks + "/" + (marks.size() * 100));
-                writer.printf("Percentage: %.2f%%%n", percentage);
-                writer.println("Grade: " + grade);
-                writer.println("------------------------------------------");
-                validStudents++;
             }
-            writer.println("\n==========================================");
-            writer.println("Total valid students: " + validStudents);
-            writer.println("Invalid records skipped: " + invalidRecords);
-            writer.println("==========================================");
-            System.out.println("\nReport generated successfully!");
-            System.out.println("Valid students: " + validStudents);
-            System.out.println("Invalid records: " + invalidRecords);
-            System.out.println("Check report.txt for the complete report.");
+
+            sc.close();
+            writer.close();
+
+            System.out.println("Report generated successfully.");
+
         } catch (FileNotFoundException e) {
-            System.out.println("Error: Unable to open the input or output file.");
+            System.out.println("students.txt file not found.");
         }
     }
 }

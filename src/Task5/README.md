@@ -1,31 +1,29 @@
-# Report Card Generator
+# Task 5 – Report Card Generator
 
-## About the Project
-Report Card Generator is a Java console-based program that reads student details and marks from a text file and generates a report containing their total marks, percentage and grade.
+## Description
+A Java program that reads student names and marks from a text file, calculates their percentage and grade, and saves the results in another file.
 
 ## Features
 - Reads student records from `students.txt`.
-- Supports multiple subjects for each student.
 - Calculates total marks and percentage.
 - Assigns grades based on percentage.
-- Checks for invalid student records and marks.
-- Displays the results and saves them in `report.txt`.
+- Handles missing files and invalid marks.
+- Skips empty or incomplete student records.
+- Saves the generated report in `report.txt`.
 
 ## Concepts Used
-- File handling
-- Scanner and PrintWriter
-- ArrayList
-- Loops and conditional statements
-- Exception handling
-- Methods
+- File Handling
+- Scanner
+- PrintWriter
+- Exception Handling
+- Arrays and Strings
+- Conditional Statements
 
 ## How to Run
-1. Open the project in IntelliJ IDEA.
-2. Keep `students.txt` in the project root folder.
-3. Open the `Task5` package.
-4. Run the Java file containing the `main()` method.
-5. Check the console output and generated `report.txt` file.
+1. Keep `students.txt` in the project root folder.
+2. Open `ReportCardGenerator.java` in IntelliJ IDEA.
+3. Run the main method.
+4. Check the console and generated `report.txt` file.
 
-## Language and Tool
-- Java
-- IntelliJ IDEA
+## Reflection
+I learned how to read student data from a text file and write the results into another file. I also practised exception handling by checking for invalid marks and missing files. This task improved my understanding of Java file handling.

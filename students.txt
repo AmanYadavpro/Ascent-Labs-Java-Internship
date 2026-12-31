@@ -1,4 +1,5 @@
-Rahul,Maths,85,Science,90,English,78
-Priya,Maths,92,Science,88,English,95,Computer,96
-Amit,Maths,65,Science,70,English,72
-Neha,Maths,35,Science,40,English,38
+Rahul,85,90,78
+Priya,92,88,95
+Amit,65,70,72
+Neha,35,40,38
+Rohan,80,abc,75

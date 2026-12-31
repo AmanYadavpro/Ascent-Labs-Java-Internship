@@ -1,30 +1,27 @@
-# Campus Club Manager
+# Task 3 – Campus Club Manager
 
-## About the Project
-Campus Club Manager is a Java console-based program that manages club members belonging to different roles, such as President, Treasurer and Volunteer.
+## Description
+A Java program that manages college club members and displays their details according to their assigned roles.
 
 ## Features
-- Adds members through user input.
-- Supports three member roles: President, Treasurer and Volunteer.
-- Prevents adding more than one President.
-- Displays member details and their responsibilities.
-- Allows the Treasurer to track budget, expenses and remaining balance.
-- Stores all members in a single list.
+- Adds members as President, Treasurer or Volunteer.
+- Assigns an ID to each member.
+- Displays role-specific responsibilities.
+- Records and displays the Treasurer's budget.
+- Stores members using an ArrayList.
 
 ## Concepts Used
-- Classes and objects
-- Abstraction and inheritance
-- Method overriding
+- Classes and Objects
+- Abstract Classes
+- Inheritance
+- Method Overriding
 - ArrayList
-- Encapsulation
-- Scanner and switch statements
 
 ## How to Run
-1. Open the project in IntelliJ IDEA.
-2. Open the `Task3` package.
-3. Run the Java file containing the `main()` method.
-4. Follow the menu and enter the required member details.
+1. Open `CampusClubManager.java` in IntelliJ IDEA.
+2. Run the main method.
+3. Enter the number of members, their names and roles.
+4. Enter the budget when adding a Treasurer.
 
-## Language and Tool
-- Java
-- IntelliJ IDEA
+## Reflection
+This task helped me understand how inheritance can be used to represent different types of members. I practised method overriding by giving each role its own responsibilities. Using an ArrayList also helped me manage members in one collection.

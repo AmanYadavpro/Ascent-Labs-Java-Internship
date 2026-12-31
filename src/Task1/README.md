@@ -1,32 +1,18 @@
-Number Guessing Game
+# Task 1 – Number Guessing Game
 
-## About the Project
-This is a simple Java-based guessing game. 
-The program generates a random number between 1 and 100, 
-and the player has to guess that number.
-After each guess, the program gives a hint telling the player whether the guessed 
-number is too high or too low. The game continues until the correct number is guessed.
+## Description
+A simple Java game where the computer generates a random number between 1 and 100. The player keeps guessing until the correct number is found.
 
 ## Features
 - Generates a random number between 1 and 100.
-- Provides high and low hints after each guess.
-- Displays the total number of attempts.
-- Checks user input to avoid invalid entries.
-- Gives the option to play another round.
-
-## Concepts Used
-- Java Random class
-- Scanner for user input
-- Loops and conditional statements
-- Input validation
+- Gives higher or lower hints.
+- Counts valid guessing attempts.
+- Handles non-numeric input and numbers outside the range.
 
 ## How to Run
-1. Open the project in IntelliJ IDEA.
-2. Open the `Task1` package.
-3. Run the Java file containing the `main()` method.
-4. Enter a number between 1 and 100 and follow the hints.
-5. After completing a round, choose whether to play again.
+1. Open `Numguessinggame.java` in IntelliJ IDEA.
+2. Run the main method.
+3. Enter guesses and follow the hints until you find the number.
 
-## Language and Tool
-- Java
-- IntelliJ IDEA
+## Reflection
+I learned how to use Java's Random class, loops and conditional statements to build a working game. I also added input checks so invalid entries do not stop the program. This task helped me practise taking user input and controlling program flow.

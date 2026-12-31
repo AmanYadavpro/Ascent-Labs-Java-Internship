@@ -1,188 +1,120 @@
 package Task3;
 import java.util.ArrayList;
 import java.util.Scanner;
-abstract class Member
-{
-    private String name;
-    private int memberId;
-    public Member(String name, int memberId)
-    {
+
+abstract class Member {
+    String name;
+    int id;
+
+    Member(String name, int id) {
         this.name = name;
-        this.memberId = memberId;
+        this.id = id;
     }
-    public String getName()
-    {
-        return name;
-    }
-    public int getMemberId()
-    {
-        return memberId;
-    }
-    public abstract String getRole();
-    public abstract void performRole();
-    public void displayDetails()
-    {
-        System.out.println("\nMember ID: " + memberId);
-        System.out.println("Name: " + name);
-        System.out.println("Role: " + getRole());
-        performRole();
+
+    abstract void showRole();
+
+    void display() {
+        System.out.println("\nName: " + name);
+        System.out.println("ID: " + id);
+        showRole();
     }
 }
-class President extends Member
-{
-    public President(String name, int memberId)
-    {
-        super(name, memberId);
+
+class President extends Member {
+
+    President(String name, int id) {
+        super(name, id);
     }
+
     @Override
-    public String getRole()
-    {
-        return "President";
-    }
-    @Override
-    public void performRole()
-    {
-        System.out.println("Responsibility: Leads the club and manages activities.");
+    void showRole() {
+        System.out.println("Role: President");
+        System.out.println("Duty: Leads the club.");
     }
 }
-class Treasurer extends Member
-{
-    private double budget;
-    private double expenses;
-    public Treasurer(String name, int memberId, double budget, double expenses)
-    {
-        super(name, memberId);
+
+class Treasurer extends Member {
+    double budget;
+
+    Treasurer(String name, int id, double budget) {
+        super(name, id);
         this.budget = budget;
-        this.expenses = expenses;
     }
+
     @Override
-    public String getRole()
-    {
-        return "Treasurer";
-    }
-    @Override
-    public void performRole()
-    {
-        System.out.println("Responsibility: Manages club finances.");
-        System.out.println("Total Budget: Rs. " + budget);
-        System.out.println("Total Expenses: Rs. " + expenses);
-        System.out.println("Remaining Budget: Rs. " + (budget - expenses));
+    void showRole() {
+        System.out.println("Role: Treasurer");
+        System.out.println("Duty: Manages club money.");
+        System.out.println("Club Budget: Rs. " + budget);
     }
 }
-class Volunteer extends Member
-{
-    public Volunteer(String name, int memberId)
-    {
-        super(name, memberId);
+
+class Volunteer extends Member {
+
+    Volunteer(String name, int id) {
+        super(name, id);
     }
+
     @Override
-    public String getRole()
-    {
-        return "Volunteer";
-    }
-    @Override
-    public void performRole()
-    {
-        System.out.println("Responsibility: Helps organize and conduct club events.");
+    void showRole() {
+        System.out.println("Role: Volunteer");
+        System.out.println("Duty: Helps in club activities.");
     }
 }
-public class CampusClubManager
-{
-    public static double readAmount(Scanner in)
-    {
-        while (true)
-        {
-            if (in.hasNextDouble())
-            {
-                double amount = in.nextDouble();
-                in.nextLine();
-                if (amount >= 0)
-                {
-                    return amount;
-                }
-                System.out.print("Amount cannot be negative. Enter again: ");
-            } else
-            {
-                System.out.print("Invalid input! Enter a valid amount: ");
-                in.nextLine();
-            }
-        }
-    }
-    public static void main(String[] args)
-    {
-        Scanner in = new Scanner(System.in);
+
+public class CampusClubManager {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
         ArrayList<Member> members = new ArrayList<>();
-        boolean presidentExists = false;
-        System.out.println("==================================");
-        System.out.println("       CAMPUS CLUB MANAGER");
-        System.out.println("==================================");
-        System.out.print("\nEnter number of members: ");
-        while (!in.hasNextInt())
-        {
-            System.out.print("Please enter a valid number: ");
-            in.nextLine();
-        }
-        int numberOfMembers = in.nextInt();
-        in.nextLine();
-        for (int i = 0; i < numberOfMembers; i++)
-        {
-            System.out.println("\nEnter details for Member " + (i + 1));
-            System.out.print("Enter member name: ");
-            String name = in.nextLine();
-            int memberId = 101 + i;
-            System.out.println("\nSelect Role:");
+
+        System.out.print("Enter number of members: ");
+        int total = sc.nextInt();
+        sc.nextLine();
+
+        for (int i = 0; i < total; i++) {
+
+            System.out.print("\nEnter member name: ");
+            String name = sc.nextLine();
+
+            System.out.println("Choose role:");
             System.out.println("1. President");
             System.out.println("2. Treasurer");
             System.out.println("3. Volunteer");
-            System.out.print("Enter your choice: ");
-            while (!in.hasNextInt())
-            {
-                System.out.print("Invalid choice! Enter 1, 2 or 3: ");
-                in.nextLine();
+
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            int id = 101 + i;
+
+            if (choice == 1) {
+                members.add(new President(name, id));
             }
-            int choice = in.nextInt();
-            in.nextLine();
-            switch (choice)
-            {
-                case 1:
-                    if (!presidentExists)
-                    {
-                        members.add(new President(name, memberId));
-                        presidentExists = true;
-                        System.out.println("President added successfully!");
-                    } else
-                    {
-                        System.out.println("A President already exists!");
-                        i--;
-                    }
-                    break;
-                case 2:
-                    System.out.print("Enter total club budget: Rs. ");
-                    double budget = readAmount(in);
-                    System.out.print("Enter total expenses: Rs. ");
-                    double expenses = readAmount(in);
-                    members.add(new Treasurer(name, memberId, budget, expenses));
-                    System.out.println("Treasurer added successfully!");
-                    break;
-                case 3:
-                    members.add(new Volunteer(name, memberId));
-                    System.out.println("Volunteer added successfully!");
-                    break;
-                default:
-                    System.out.println("Invalid role! Member was not added.");
-                    i--;
+            else if (choice == 2) {
+                System.out.print("Enter club budget: ");
+                double budget = sc.nextDouble();
+                sc.nextLine();
+
+                members.add(new Treasurer(name, id, budget));
+            }
+            else if (choice == 3) {
+                members.add(new Volunteer(name, id));
+            }
+            else {
+                System.out.println("Invalid role. Member not added.");
             }
         }
-        System.out.println("\n==================================");
-        System.out.println("       REGISTERED MEMBERS");
-        System.out.println("==================================");
-        for (Member member : members)
-        {
-            member.displayDetails();
-            System.out.println("----------------------------------");
+
+        System.out.println("\n--- CLUB MEMBER DETAILS ---");
+
+        for (Member member : members) {
+            member.display();
         }
+
         System.out.println("\nTotal registered members: " + members.size());
-        System.out.println("Campus Club Management completed!");
-        in.close();
+
+        sc.close();
     }
 }

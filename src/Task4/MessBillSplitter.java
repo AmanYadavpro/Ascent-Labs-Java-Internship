@@ -1,214 +1,152 @@
+
 package Task4;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
-class Expense
-{
-    String paidBy;
-    long amountInPaise;
+
+class Expense {
+    String payer;
     String description;
-    public Expense(String paidBy, long amountInPaise, String description)
-    {
-        this.paidBy = paidBy;
-        this.amountInPaise = amountInPaise;
+    double amount;
+
+    Expense(String payer, String description, double amount) {
+        this.payer = payer;
         this.description = description;
+        this.amount = amount;
     }
 }
-public class MessBillSplitter
-{
-    public static int readPositiveInt(Scanner in, String message)
-    {
-        int number;
-        while (true)
-        {
-            System.out.print(message);
-            if (in.hasNextInt())
-            {
-                number = in.nextInt();
-                in.nextLine();
 
-                if (number > 0)
-                {
-                    return number;
-                }
-            }
-            else
-            {
-                in.nextLine();
-            }
-            System.out.println("Please enter a valid positive number.");
-        }
-    }
-    public static long readAmountInPaise(Scanner in)
-    {
-        while (true)
-        {
-            System.out.print("Enter amount in rupees: ");
-            if (in.hasNextDouble())
-            {
-                double amount = in.nextDouble();
-                in.nextLine();
-                if (Double.isFinite(amount) && amount > 0)
-                {
-                    return Math.round(amount * 100);
-                }
-            }
-            else
-            {
-                in.nextLine();
-            }
-            System.out.println("Please enter a valid amount greater than zero.");
-        }
-    }
-    public static String formatMoney(long amountInPaise)
-    {
-        return String.format("Rs. %.2f", amountInPaise / 100.0);
-    }
-    public static void main(String[] args)
-    {
-        Scanner in = new Scanner(System.in);
+public class MessBillSplitter {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
         ArrayList<String> members = new ArrayList<>();
         ArrayList<Expense> expenses = new ArrayList<>();
-        HashMap<String, Long> balances = new HashMap<>();
-        System.out.println("==================================");
-        System.out.println("         MESS BILL SPLITTER");
-        System.out.println("==================================");
-        int numberOfMembers = readPositiveInt(
-                in, "\nEnter number of members sharing the bill: ");
-        for (int i = 0; i < numberOfMembers; i++)
-        {
-            System.out.print("Enter name of member " + (i + 1) + ": ");
-            String name = in.nextLine().trim();
-            while (name.isEmpty() || members.contains(name))
-            {
-                if (name.isEmpty())
-                {
-                    System.out.print("Name cannot be empty. Enter again: ");
-                } else
-                {
-                    System.out.print("This name is already entered. Enter a different name: ");
-                }
-                name = in.nextLine().trim();
-            }
+        HashMap<String, Double> balances = new HashMap<>();
+
+        System.out.print("Enter number of members: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        if (n <= 0) {
+            System.out.println("Number of members must be greater than zero.");
+            sc.close();
+            return;
+        }
+
+        // Add members
+        for (int i = 0; i < n; i++) {
+
+            System.out.print("Enter member name: ");
+            String name = sc.nextLine();
+
             members.add(name);
-            balances.put(name, 0L);
+            balances.put(name, 0.0);
         }
-        System.out.println("\n---------- ENTER EXPENSES ----------");
-        int numberOfExpenses = readPositiveInt(
-                in, "How many expenses do you want to record? ");
-        for (int i = 0; i < numberOfExpenses; i++)
-        {
-            System.out.println("\nExpense " + (i + 1));
-            System.out.println("Members: " + members);
-            System.out.print("Who paid? Enter member name: ");
-            String paidBy = in.nextLine().trim();
-            while (!members.contains(paidBy))
-            {
-                System.out.print("Member not found. Enter a registered name: ");
-                paidBy = in.nextLine().trim();
+
+        System.out.print("\nEnter number of expenses: ");
+        int totalExpenses = sc.nextInt();
+        sc.nextLine();
+
+        double total = 0;
+
+        // Record expenses
+        for (int i = 0; i < totalExpenses; i++) {
+
+            System.out.print("\nWho paid? ");
+            String payer = sc.nextLine();
+
+            System.out.print("Enter expense description: ");
+            String description = sc.nextLine();
+
+            System.out.print("Enter amount: Rs. ");
+            double amount = sc.nextDouble();
+            sc.nextLine();
+
+            if (!balances.containsKey(payer) || amount <= 0) {
+                System.out.println("Invalid member or amount. Expense ignored.");
+                continue;
             }
-            long amount = readAmountInPaise(in);
-            System.out.print("What was this expense for? ");
-            String description = in.nextLine().trim();
-            while (description.isEmpty())
-            {
-                System.out.print("Description cannot be empty. Enter again: ");
-                description = in.nextLine().trim();
-            }
-            Expense expense = new Expense(paidBy, amount, description);
+
+            Expense expense = new Expense(payer, description, amount);
             expenses.add(expense);
-            System.out.println("Expense recorded successfully!");
+
+            double oldAmount = balances.get(payer);
+            balances.put(payer, oldAmount + amount);
+
+            total += amount;
+
+            System.out.println("Expense added successfully.");
         }
-        System.out.println("\n========== EXPENSE SUMMARY ==========");
-        long totalExpense = 0;
-        for (Expense expense : expenses)
-        {
-            System.out.println(
-                    expense.paidBy + " paid " +
-                            formatMoney(expense.amountInPaise) +
-                            " for " + expense.description
-            );
-            totalExpense += expense.amountInPaise;
-            long previousAmount = balances.get(expense.paidBy);
-            balances.put( expense.paidBy,previousAmount + expense.amountInPaise);
+
+        // Display recorded expenses
+        System.out.println("\n--- EXPENSE DETAILS ---");
+
+        for (Expense expense : expenses) {
+            System.out.println(expense.payer + " paid Rs. "
+                    + expense.amount + " for " + expense.description);
         }
-        System.out.println("-------------------------------------");
-        System.out.println("Total expense: " + formatMoney(totalExpense));
-        long equalShare = totalExpense / numberOfMembers;
-        long remainingPaise = totalExpense % numberOfMembers;
-        System.out.println("\n========== MEMBER BALANCES ==========");
-        for (int i = 0; i < members.size(); i++)
-        {
-            String member = members.get(i);
-            long memberShare = equalShare;
-            if (i < remainingPaise)
-            {
-                memberShare++;
-            }
-            long paid = balances.get(member);
-            long balance = paid - memberShare;
-            balances.put(member, balance);
-            System.out.println("\nMember: " + member);
-            System.out.println("Paid: " + formatMoney(paid));
-            System.out.println("Share: " + formatMoney(memberShare));
-            if (balance > 0)
-            {
-                System.out.println("Should receive: " + formatMoney(balance));
-            } else if (balance < 0)
-            {
-                System.out.println("Needs to pay: " + formatMoney(-balance));
-            }
-            else
-            {
-                System.out.println("All settled!");
-            }
+
+        // Calculate equal share
+        double share = total / n;
+
+        for (String name : members) {
+            double paid = balances.get(name);
+            balances.put(name, paid - share);
         }
-        System.out.println("\n========== SETTLEMENT ==========");
+
+        System.out.println("\nTotal expense: Rs. " + total);
+        System.out.println("Each member's share: Rs. " + share);
+
+        // Separate members who owe and receive money
         ArrayList<String> debtors = new ArrayList<>();
         ArrayList<String> creditors = new ArrayList<>();
-        for (String member : members)
-        {
-            long balance = balances.get(member);
-            if (balance < 0)
-            {
-                debtors.add(member);
-            }
-            else if (balance > 0)
-            {
-                creditors.add(member);
-            }
-        }
-        int debtorIndex = 0;
-        int creditorIndex = 0;
-        while (debtorIndex < debtors.size()
-                && creditorIndex < creditors.size())
-        {
-            String debtor = debtors.get(debtorIndex);
-            String creditor = creditors.get(creditorIndex);
 
-            long amountToPay = Math.min(
-                    -balances.get(debtor),
-                    balances.get(creditor)
-            );
-            System.out.println(
-                    debtor + " pays " + creditor +
-                            " : " + formatMoney(amountToPay)
-            );
-            balances.put(debtor, balances.get(debtor) + amountToPay);
-            balances.put(creditor, balances.get(creditor) - amountToPay);
-            if (balances.get(debtor) == 0)
-            {
-                debtorIndex++;
-            }
-            if (balances.get(creditor) == 0)
-            {
-                creditorIndex++;
+        for (String name : members) {
+
+            double balance = balances.get(name);
+
+            if (balance < -0.01) {
+                debtors.add(name);
+            } else if (balance > 0.01) {
+                creditors.add(name);
             }
         }
-        if (debtors.isEmpty() && creditors.isEmpty()) {
-            System.out.println("Everyone has already paid their equal share!");
+
+        // Calculate who pays whom
+        System.out.println("\n--- SETTLEMENT DETAILS ---");
+
+        int i = 0;
+        int j = 0;
+
+        while (i < debtors.size() && j < creditors.size()) {
+
+            String debtor = debtors.get(i);
+            String creditor = creditors.get(j);
+
+            double amountOwed = -balances.get(debtor);
+            double amountToReceive = balances.get(creditor);
+
+            double payment = Math.min(amountOwed, amountToReceive);
+
+            System.out.println(debtor + " pays Rs. " + payment
+                    + " to " + creditor);
+
+            balances.put(debtor, balances.get(debtor) + payment);
+            balances.put(creditor, balances.get(creditor) - payment);
+
+            if (Math.abs(balances.get(debtor)) < 0.01) {
+                i++;
+            }
+
+            if (Math.abs(balances.get(creditor)) < 0.01) {
+                j++;
+            }
         }
-        System.out.println("\nMess bill calculation completed!");
-        in.close();
+
+        sc.close();
     }
 }

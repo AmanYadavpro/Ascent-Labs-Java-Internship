@@ -1,30 +1,28 @@
-# TextToolkit
+# Task 2 – Text Toolkit
 
-## About the Project
-TextToolkit is a menu-driven Java program that allows users to perform different operations on a sentence entered through the console.
+## Description
+Text Toolkit is a Java program that performs different operations on a sentence entered by the user.
 
 ## Features
-- Counts letters and digits, excluding spaces and punctuation.
-- Counts words in a sentence.
+- Counts letters and digits.
+- Counts words in the sentence.
 - Finds the longest word.
 - Converts text to uppercase and lowercase.
 - Reverses the entered text.
-- Allows users to enter a new sentence without restarting the program.
-- Provides an option to exit.
+- Provides a menu to select operations.
 
 ## Concepts Used
-- Java methods
-- Loops and switch statements
-- String methods
+- Strings and String Methods
+- Methods
+- Loops and Switch Statements
+- Scanner for User Input
 - StringBuilder
-- Scanner for user input
 
 ## How to Run
-1. Open the project in IntelliJ IDEA.
-2. Open the `Task2` package.
-3. Run the `TextToolkit` Java file.
-4. Enter a sentence and select an operation from the menu.
+1. Open `Texttoolkit.java` in IntelliJ IDEA.
+2. Run the main method.
+3. Enter a sentence.
+4. Select an operation from the menu.
 
-## Language and Tool
-- Java
-- IntelliJ IDEA
+## Reflection
+I learned how to work with strings and perform different operations on user input. Creating separate methods helped me organise the program and reuse code. I also practised using a switch statement to handle menu choices.
